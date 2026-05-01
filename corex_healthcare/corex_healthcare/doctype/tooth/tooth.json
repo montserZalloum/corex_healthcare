@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:tooth_number",
+ "creation": "2026-05-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tooth_number",
+  "tooth_name",
+  "tooth_name_ar",
+  "column_break_1",
+  "quadrant",
+  "tooth_type",
+  "position_in_quadrant",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "tooth_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tooth Number",
+   "reqd": 1,
+   "unique": 1,
+   "description": "FDI two-digit tooth code (e.g., 11, 36)"
+  },
+  {
+   "fieldname": "tooth_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tooth Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tooth_name_ar",
+   "fieldtype": "Data",
+   "label": "Tooth Name (Arabic)"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quadrant",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Quadrant",
+   "options": "Upper Right\nUpper Left\nLower Left\nLower Right",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tooth_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Tooth Type",
+   "options": "Incisor\nCanine\nPremolar\nMolar",
+   "reqd": 1
+  },
+  {
+   "fieldname": "position_in_quadrant",
+   "fieldtype": "Int",
+   "label": "Position in Quadrant",
+   "reqd": 1,
+   "description": "1 = closest to midline, 8 = furthest"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active"
+  }
+ ],
+ "links": [],
+ "modified": "2026-05-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Corex Healthcare",
+ "name": "Tooth",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "share": 1
+  }
+ ],
+ "search_fields": "tooth_number,tooth_name",
+ "sort_field": "tooth_number",
+ "sort_order": "ASC",
+ "title_field": "tooth_name",
+ "track_changes": 1
+}

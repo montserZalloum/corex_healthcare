@@ -25,8 +25,11 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/corex_healthcare/css/corex_healthcare.css"
-# app_include_js = "/assets/corex_healthcare/js/corex_healthcare.js"
+app_include_css = ["/assets/corex_healthcare/css/dental.css"]
+app_include_js = [
+	"/assets/corex_healthcare/js/tooth_chart.js",
+	"/assets/corex_healthcare/js/dental_dialog.js",
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/corex_healthcare/css/corex_healthcare.css"
@@ -43,7 +46,10 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	"Patient Encounter": "public/js/patient_encounter.js",
+	"Service Request": "public/js/service_request.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -83,7 +89,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "corex_healthcare.install.before_install"
-# after_install = "corex_healthcare.install.after_install"
+after_install = "corex_healthcare.setup.after_install"
 
 # Uninstallation
 # ------------
@@ -137,13 +143,18 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Patient Encounter": {
+		"on_submit": "corex_healthcare.encounter_hooks.on_submit_encounter",
+	},
+	"Observation": {
+		"on_update": "corex_healthcare.observation_hooks.publish_imaging_update",
+		"on_submit": "corex_healthcare.observation_hooks.publish_imaging_update",
+	},
+	"Service Request": {
+		"validate": "corex_healthcare.service_request_hooks.validate",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
